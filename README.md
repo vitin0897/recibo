@@ -9,13 +9,13 @@ Aplicação web estática para gerar recibos de serviço e cadastrar orçamentos
 | `index.html` | Formulários, prévias de documentos e geração de PDF |
 | `orcamentos.js`, `orcamentos.css` | Cadastro e interface de orçamentos |
 | `config.json` | Empresa, logo e conexão pública com o Supabase |
-| `supabase/migrations/20261205000000_orcamentos.sql` | Tabelas, políticas e função de salvamento |
+| `supabase/migrations/` | Tabelas, políticas e migrações incrementais do orçamento |
 | `manifest.json`, `sw.js`, ícones | Instalação e cache dos arquivos da aplicação |
 
 ## Configurar o Supabase
 
 1. Crie um projeto no Supabase.
-2. Execute o SQL de `supabase/migrations/20261205000000_orcamentos.sql` no SQL Editor do projeto. Se usar a CLI, aplique a migração por ela.
+2. Execute os arquivos SQL de `supabase/migrations/` em ordem de nome no SQL Editor do projeto. Se usar a CLI, aplique as migrações por ela. A migração de 06/12/2026 libera preço vazio para materiais.
 3. Em `config.json`, preencha `supabaseUrl` com a URL base do projeto (sem `/rest/v1/`) e `supabasePublishableKey` com a chave **publicável** (`sb_publishable_...`). A chave publicável pode ficar no arquivo servido ao navegador. **Não coloque uma chave secreta nesse arquivo.**
 4. Sirva a pasta por HTTP local (`node dev-server.cjs`) ou publique os arquivos no GitHub Pages. Abrir `index.html` por `file://` não permite carregar `config.json` de modo confiável.
 
@@ -24,7 +24,9 @@ O SQL desta V2 permite leitura, salvamento e exclusão anônimos dos orçamentos
 ## Como usar
 
 - **Recibos:** preencha os campos desejados, gere a prévia e use **Baixar PDF** ou **Imprimir**. Nenhum campo é obrigatório; sem quantidade, vale 1.
-- **Orçamentos:** abra a aba, crie um orçamento, informe um título e pelo menos um item, salve e depois abra-o pela lista. É possível editar, duplicar, excluir, imprimir e baixar o PDF. A lista permite busca por número, título ou cliente.
+- **Orçamentos:** abra a aba, crie um orçamento, informe um título e pelo menos um serviço ou material, salve e depois abra-o pela lista. É possível editar, duplicar, excluir, imprimir e baixar o PDF. A lista permite busca por número, título ou cliente.
+- **Serviços e materiais:** o valor unitário é obrigatório e maior que zero para serviços. Materiais podem ficar sem preço para cotação pelo cliente. Preços informados para materiais são referências e não entram no total de serviços.
+- Materiais antigos com valor zero aparecem como itens a cotar; ao editá-los, o campo de preço fica vazio. Serviços antigos com valor zero são sinalizados para revisão na visualização.
 - Os dados do cliente são escritos em cada orçamento. Não há cadastro separado de clientes.
 - A emissão vem preenchida com a data atual. O número do orçamento é atribuído quando ele é salvo pela primeira vez.
 

@@ -1,4 +1,4 @@
-const V='recibo-v7';
+const V='recibo-v12';
 const CORE=['./','index.html','orcamentos.js','orcamentos.css','manifest.json','icon-192.png','icon-512.png'];
 const FRESH=/(config\.json|logo\.(png|jpe?g|webp|svg))$/i;
 const ASSET_HOSTS=new Set(['cdnjs.cloudflare.com','cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com']);

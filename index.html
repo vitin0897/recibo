@@ -136,7 +136,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
         <input id="orc-titulo" maxlength="160" required placeholder="Ex.: Reforma do banheiro">
         <div class="row">
           <div><label for="orc-cliente">Cliente</label><input id="orc-cliente" maxlength="160" autocomplete="off"></div>
-          <div><label for="orc-cliente-documento">CPF ou CNPJ</label><input id="orc-cliente-documento" maxlength="18" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="orc-cliente-documento">CPF ou CNPJ</label><input id="orc-cliente-documento" maxlength="18" inputmode="numeric" autocomplete="off" placeholder="CPF ou CNPJ"></div>
         </div>
         <label for="orc-endereco">Endereço da obra</label>
         <input id="orc-endereco" maxlength="300" autocomplete="off">
@@ -147,10 +147,16 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 
         <div class="orc-itens-topo">
           <h3>Itens da obra</h3>
-          <button type="button" class="btn alt" id="orc-add-item">Adicionar item</button>
         </div>
         <div id="orc-itens"></div>
-        <p class="orc-total">Total: <strong id="orc-total">R$ 0,00</strong></p>
+        <div class="orc-add-actions">
+          <button type="button" class="btn alt" id="orc-add-servico">+ Adicionar serviço</button>
+          <button type="button" class="btn alt" id="orc-add-material">+ Adicionar material</button>
+        </div>
+        <div class="orc-totais">
+          <p>Total de serviços <strong id="orc-total">R$ 0,00</strong></p>
+          <p id="orc-materiais-resumo" class="hidden">Materiais <span id="orc-materiais-valor"></span></p>
+        </div>
 
         <label for="orc-prazo">Prazo de execução</label>
         <input id="orc-prazo" maxlength="160" placeholder="Ex.: 15 dias úteis após a aprovação">
@@ -158,7 +164,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
         <textarea id="orc-pagamento" maxlength="1000"></textarea>
         <label for="orc-observacoes">Observações</label>
         <textarea id="orc-observacoes" maxlength="2000"></textarea>
-        <p class="hint">* Campos obrigatórios. Adicione pelo menos um item com descrição, quantidade e valor.</p>
+        <p class="hint">Informe descrição, unidade e quantidade em cada item. O valor é obrigatório para serviços e opcional para materiais.</p>
         <button type="submit" class="btn" id="orc-salvar">Salvar orçamento</button>
         <p class="toast" id="orc-editor-msg" role="status"></p>
       </form>
