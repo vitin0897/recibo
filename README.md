@@ -1,51 +1,43 @@
-# Recibo rápido
+# Recibos e orçamentos
 
-Gerador de recibos de serviço. Roda no navegador, pode ser instalado no celular como app e gera PDF.
+Aplicação web estática para gerar recibos de serviço e cadastrar orçamentos de obra. Pode ser instalada como PWA e publicada no GitHub Pages. Recibos são gerados no navegador e não são salvos. Orçamentos são salvos no PostgreSQL do Supabase.
 
 ## Arquivos
 
-| Arquivo | Para que serve |
+| Arquivo | Função |
 |---|---|
-| `index.html` | O app em si |
-| `config.json` | Razão social, CNPJ e nome do arquivo da logo |
-| `logo.png` | A logo que aparece no topo do recibo |
-| `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` | Fazem o app poder ser instalado e funcionar sem internet |
+| `index.html` | Formulários, prévias de documentos e geração de PDF |
+| `orcamentos.js`, `orcamentos.css` | Cadastro e interface de orçamentos |
+| `config.json` | Empresa, logo e conexão pública com o Supabase |
+| `supabase/migrations/20261205000000_orcamentos.sql` | Tabelas, políticas e função de salvamento |
+| `manifest.json`, `sw.js`, ícones | Instalação e cache dos arquivos da aplicação |
 
-## Como publicar no GitHub Pages
+## Configurar o Supabase
 
-1. Crie um repositório público no github.com (por exemplo `recibo`).
-2. Clique em **Add file > Upload files** e envie todos os arquivos desta pasta.
-3. Vá em **Settings > Pages**, escolha a branch `main` e salve.
-4. Em um ou dois minutos o link aparece, no formato `https://seunome.github.io/recibo/`.
+1. Crie um projeto no Supabase.
+2. Execute o SQL de `supabase/migrations/20261205000000_orcamentos.sql` no SQL Editor do projeto. Se usar a CLI, aplique a migração por ela.
+3. Em `config.json`, preencha `supabaseUrl` com a URL base do projeto (sem `/rest/v1/`) e `supabasePublishableKey` com a chave **publicável** (`sb_publishable_...`). A chave publicável pode ficar no arquivo servido ao navegador. **Não coloque uma chave secreta nesse arquivo.**
+4. Sirva a pasta por HTTP local (`node dev-server.cjs`) ou publique os arquivos no GitHub Pages. Abrir `index.html` por `file://` não permite carregar `config.json` de modo confiável.
 
-## Como instalar no celular
-
-- **Android (Chrome):** menu de três pontinhos > **Instalar app**.
-- **iPhone (Safari):** botão Compartilhar > **Adicionar à Tela de Início**.
-
-## Como alterar os dados da empresa
-
-Abra o `config.json` no GitHub, clique no lápis, edite e salve:
-
-```json
-{
-  "nome": "Sua Empresa de Reparos Ltda",
-  "cnpj": "00.000.000/0000-00",
-  "logo": "logo.png"
-}
-```
-
-Para trocar a logo, envie uma nova imagem com o nome exato `logo.png`, substituindo a antiga. Se a mudança não aparecer, feche e abra o app de novo.
+O SQL desta V2 permite leitura, salvamento e exclusão anônimos dos orçamentos. Qualquer pessoa com acesso ao projeto pode modificar os dados. Use apenas dados de teste. A V3 poderá retirar essas políticas e exigir login sem mudar o cadastro de orçamentos.
 
 ## Como usar
 
-1. Abra o app.
-2. Preencha o que quiser. Nenhum campo é obrigatório: CNPJ e razão social do cliente, descrição, quantidade, valor e data.
-3. Toque em **Gerar recibo**.
-4. Toque em **Baixar PDF** (no celular abre o compartilhamento, bom para o WhatsApp) ou em **Imprimir**.
+- **Recibos:** preencha os campos desejados, gere a prévia e use **Baixar PDF** ou **Imprimir**. Nenhum campo é obrigatório; sem quantidade, vale 1.
+- **Orçamentos:** abra a aba, crie um orçamento, informe um título e pelo menos um item, salve e depois abra-o pela lista. É possível editar, duplicar, excluir, imprimir e baixar o PDF. A lista permite busca por número, título ou cliente.
+- Os dados do cliente são escritos em cada orçamento. Não há cadastro separado de clientes.
+- A emissão vem preenchida com a data atual. O número do orçamento é atribuído quando ele é salvo pela primeira vez.
 
-## Observações
+## Conexão e uso offline
 
-- O repositório precisa ser público, então razão social e CNPJ ficam visíveis a quem tiver o link.
-- O PDF usa as bibliotecas html2canvas e jsPDF, carregadas da internet na primeira vez.
-- O valor por extenso é calculado automaticamente. Sem quantidade, vale 1.
+A interface e os recibos continuam disponíveis após o primeiro carregamento em navegadores com suporte a Service Worker. A geração de PDF depende de `html2canvas` e `jsPDF`, carregados da internet na primeira vez. Orçamentos exigem conexão para consultar e salvar; respostas do Supabase não são guardadas pelo Service Worker.
+
+## Publicar no GitHub Pages
+
+Envie os arquivos para um repositório público. Em **Settings > Pages**, publique a branch principal. A configuração da empresa e a chave publicável em `config.json` serão visíveis para quem acessar o repositório ou a página.
+
+Para instalar no celular, use **Instalar app** no menu do Chrome no Android ou **Adicionar à Tela de Início** no menu de compartilhamento do Safari no iPhone.
+
+## Alterar a empresa
+
+Edite `nome`, `cnpj` e `logo` em `config.json`. Para substituir a imagem padrão, envie outra imagem com o mesmo nome de arquivo.

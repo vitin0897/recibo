@@ -1,0 +1,60 @@
+main:has(#orcamentos:not(.hidden)){max-width:980px}
+#orcamentos{margin-top:4px}
+#orcamentos h2{margin:0;font-size:1.45rem}
+#orcamentos h3{margin:0;font-size:1.08rem}
+.orc-topo,.orc-itens-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.orc-topo .btn,.orc-itens-topo .btn{width:auto;min-width:130px;margin:0;padding:10px 14px}
+.orc-topo .hint{margin-top:2px}
+.orc-registros{display:grid;gap:10px}
+.orc-card{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.orc-card h3{margin:0 0 4px!important}
+.orc-card p{margin:0;color:var(--muted);font-size:.9rem}
+.orc-card strong{white-space:nowrap}
+.orc-card button{width:auto;margin:0;padding:9px 14px}
+.orc-empty{padding:24px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+.orc-item{display:grid;grid-template-columns:1.2fr 2.5fr .8fr .8fr 1fr auto;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.orc-item label{margin:0 0 5px;font-size:.78rem}
+.orc-item input,.orc-item select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+.orc-item .btn{width:auto;margin:0;padding:10px;background:transparent;color:var(--ink);border:1px solid var(--line);font-size:.9rem}
+.orc-total{text-align:right;font-size:1.3rem;font-weight:600;margin:20px 0}
+.orc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.orc-actions .btn{width:auto;margin:0;padding:10px 14px;font-size:.92rem}
+.orc-actions .orc-excluir{margin-left:auto;color:#a32b27}
+.orc-documento{background:#fff;color:#111;border:1px solid #cfd6dc;border-radius:4px;padding:34px;font-family:"Source Serif 4",Georgia,serif;line-height:1.45;overflow-wrap:anywhere}
+.orc-documento header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #111;padding-bottom:15px;margin-bottom:22px}
+.orc-documento header img{max-height:68px;max-width:150px}
+.orc-documento header .emp{font:800 1.05rem/1.25 Archivo,sans-serif}
+.orc-documento header small{display:block;font-weight:400;font-size:.8rem}
+.orc-documento h2{font:800 1.5rem Archivo,sans-serif!important;margin:0 0 4px!important}
+.orc-documento .orc-meta{display:flex;flex-wrap:wrap;gap:4px 20px;color:#444;font:400 .82rem Archivo,sans-serif;margin-bottom:18px}
+.orc-documento .orc-bloco{margin:16px 0}
+.orc-documento .orc-bloco h3{font:800 .9rem Archivo,sans-serif;margin:0 0 5px}
+.orc-documento p{margin:0 0 5px;white-space:pre-wrap}
+.orc-documento table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.9rem}
+.orc-documento th,.orc-documento td{border-bottom:1px solid #bbb;padding:7px 6px;text-align:left;vertical-align:top}
+.orc-documento th:nth-child(n+3),.orc-documento td:nth-child(n+3){text-align:right;white-space:nowrap}
+.orc-documento .orc-soma{text-align:right;border-top:2px solid #111;padding-top:10px;font:800 1.2rem Archivo,sans-serif}
+.orc-documento .orc-assin{margin-top:56px;padding-top:7px;border-top:1px solid #111;max-width:320px;font-size:.9rem}
+@media(max-width:720px){
+  .orc-item{grid-template-columns:1fr 1fr}
+  .orc-item .orc-descricao{grid-column:1/-1}
+  .orc-item .orc-remover{grid-column:1/-1;justify-self:start}
+  .orc-card{align-items:flex-start;flex-direction:column}
+  .orc-card button{align-self:flex-end}
+  .orc-documento{padding:20px 14px;overflow-x:auto}
+  .orc-documento table{min-width:600px}
+}
+@media(max-width:480px){
+  .orc-topo{align-items:flex-start;flex-direction:column}
+  .orc-topo .btn{width:100%}
+  .orc-documento header{align-items:flex-start;flex-direction:column}
+}
+@media print{
+  body[data-print="orcamento"] #orcamentos>*:not(#orc-visualizacao){display:none!important}
+  body[data-print="orcamento"] .orc-actions,
+  body[data-print="orcamento"] #orc-preview-msg{display:none!important}
+  body[data-print="orcamento"] #orc-visualizacao{display:block!important}
+  body[data-print="orcamento"] .orc-documento{border:0;padding:0;overflow:visible}
+  body[data-print="orcamento"] .orc-documento table{min-width:0}
+  body[data-print="orcamento"] .orc-documento tr{break-inside:avoid}
+}

@@ -1,5 +1,7 @@
 {
   "nome": "69827853 VICENTE GARCIA DE SOUZA",
   "cnpj": "69.827.853/0001-06",
-  "logo": "logo.png"
+  "logo": "logo.png",
+  "supabaseUrl": "https://larakybxlggxzgxlfvzp.supabase.co",
+  "supabasePublishableKey": "sb_publishable_duTP-dMsjFrvT5EbpY7EsA_VouA4COp"
 }

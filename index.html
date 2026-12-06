@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recibo rápido</title>
+<title>Recibos e orçamentos</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f2b705">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Recibo">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recibos e Orçamentos">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="orcamentos.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -68,17 +70,22 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 @media print{
   @page{size:A4;margin:15mm}
   body{background:#fff}
-  main>*:not(#preview){display:none!important}
-  #preview .actions{display:none!important}
+  body[data-print="recibo"] main>*:not(#preview){display:none!important}
+  body[data-print="orcamento"] main>*:not(#orcamentos){display:none!important}
+  body[data-print="recibo"] #preview .actions{display:none!important}
   main{padding:0;max-width:none}
-  #preview{margin:0}
+  body[data-print="recibo"] #preview{margin:0}
   .recibo{border:0;padding:0}
 }
 </style>
 </head>
 <body>
 <main>
-  <h1>Recibo rápido</h1>
+  <h1>Recibos e orçamentos</h1>
+  <nav class="tabs" aria-label="Áreas da aplicação">
+    <button type="button" id="tab-recibos" aria-selected="true">Recibos</button>
+    <button type="button" id="tab-orcamentos" aria-selected="false">Orçamentos</button>
+  </nav>
 
   <section class="panel" id="p-novo">
     <label for="cCnpj">CNPJ do cliente</label>
@@ -106,15 +113,80 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
     </div>
     <article class="recibo" id="recibo"></article>
   </div>
+
+  <section id="orcamentos" class="hidden" aria-label="Orçamentos de obra">
+    <div id="orc-lista">
+      <div class="orc-topo">
+        <div><h2>Orçamentos de obra</h2><p class="hint">Salvos no Supabase.</p></div>
+        <button type="button" class="btn" id="orc-novo">Novo orçamento</button>
+      </div>
+      <label for="orc-busca">Buscar por número, título ou cliente</label>
+      <input id="orc-busca" type="search" placeholder="Buscar orçamento">
+      <p class="toast" id="orc-lista-msg" role="status"></p>
+      <div id="orc-registros" class="orc-registros"></div>
+    </div>
+
+    <div id="orc-editor" class="hidden">
+      <div class="orc-topo">
+        <div><h2 id="orc-editor-titulo">Novo orçamento</h2><p class="hint" id="orc-numero"></p></div>
+        <button type="button" class="btn alt" id="orc-voltar">Voltar à lista</button>
+      </div>
+      <form id="orc-form" class="panel">
+        <label for="orc-titulo">Título do orçamento *</label>
+        <input id="orc-titulo" maxlength="160" required placeholder="Ex.: Reforma do banheiro">
+        <div class="row">
+          <div><label for="orc-cliente">Cliente</label><input id="orc-cliente" maxlength="160" autocomplete="off"></div>
+          <div><label for="orc-cliente-documento">CPF ou CNPJ</label><input id="orc-cliente-documento" maxlength="18" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <label for="orc-endereco">Endereço da obra</label>
+        <input id="orc-endereco" maxlength="300" autocomplete="off">
+        <div class="row">
+          <div><label for="orc-emissao">Data de emissão *</label><input id="orc-emissao" type="date" required></div>
+          <div><label for="orc-validade">Validade da proposta</label><input id="orc-validade" type="date"></div>
+        </div>
+
+        <div class="orc-itens-topo">
+          <h3>Itens da obra</h3>
+          <button type="button" class="btn alt" id="orc-add-item">Adicionar item</button>
+        </div>
+        <div id="orc-itens"></div>
+        <p class="orc-total">Total: <strong id="orc-total">R$ 0,00</strong></p>
+
+        <label for="orc-prazo">Prazo de execução</label>
+        <input id="orc-prazo" maxlength="160" placeholder="Ex.: 15 dias úteis após a aprovação">
+        <label for="orc-pagamento">Condições de pagamento</label>
+        <textarea id="orc-pagamento" maxlength="1000"></textarea>
+        <label for="orc-observacoes">Observações</label>
+        <textarea id="orc-observacoes" maxlength="2000"></textarea>
+        <p class="hint">* Campos obrigatórios. Adicione pelo menos um item com descrição, quantidade e valor.</p>
+        <button type="submit" class="btn" id="orc-salvar">Salvar orçamento</button>
+        <p class="toast" id="orc-editor-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div id="orc-visualizacao" class="hidden">
+      <div class="orc-actions">
+        <button type="button" class="btn alt" id="orc-editar">Editar</button>
+        <button type="button" class="btn alt" id="orc-duplicar">Duplicar</button>
+        <button type="button" class="btn alt" id="orc-visualizacao-voltar">Voltar à lista</button>
+        <button type="button" class="btn" id="orc-pdf">Baixar PDF</button>
+        <button type="button" class="btn alt" id="orc-imprimir">Imprimir</button>
+        <button type="button" class="btn alt orc-excluir" id="orc-excluir">Excluir</button>
+      </div>
+      <p class="toast" id="orc-preview-msg" role="status"></p>
+      <article id="orc-documento" class="orc-documento"></article>
+    </div>
+  </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
 let emp={nome:'',cnpj:'',logo:''};
 
-fetch('config.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{emp=Object.assign(emp,c);}).catch(()=>{$('cfgMsg').textContent='Dados da empresa não carregados. Confira o arquivo config.json.';});
+const appConfigPromise=fetch('config.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{Object.assign(emp,c);return c;}).catch(()=>{$('cfgMsg').textContent='Dados da empresa não carregados. Confira o arquivo config.json.';return null;});
 
 /* ---------- utilidades ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,7 +286,7 @@ $('gerar').onclick=()=>{
   $('preview').classList.remove('hidden');
   $('preview').scrollIntoView({behavior:'smooth'});
 };
-$('imprimir').onclick=()=>window.print();
+$('imprimir').onclick=()=>{document.body.dataset.print='recibo';window.print();};
 $('baixar').onclick=async()=>{
   const msg=$('pdfMsg');
   try{
@@ -235,8 +307,10 @@ $('baixar').onclick=async()=>{
 };
 
 </script>
+<script src="orcamentos.js"></script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+window.addEventListener('afterprint',()=>{delete document.body.dataset.print;});
 </script>
 </body>
 </html>

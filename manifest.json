@@ -1,7 +1,7 @@
 {
-  "name": "Recibo rápido",
-  "short_name": "Recibo",
-  "description": "Gerador de recibos de serviço",
+  "name": "Recibos e orçamentos",
+  "short_name": "Recibos",
+  "description": "Gerador de recibos de serviço e orçamentos de obra",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
